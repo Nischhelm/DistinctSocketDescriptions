@@ -8,7 +8,7 @@ import org.apache.logging.log4j.Logger;
         modid = DistinctSocketDescriptions.MODID,
         name = DistinctSocketDescriptions.MODNAME,
         version = DistinctSocketDescriptions.VERSION,
-        dependencies = "required-after:socketed;required-after:distinctdamagedescriptions"
+        dependencies = "required-after:socketed;required-after:distinctdamagedescriptions;required-after:fermiumbooter@[1.6.4,)"
 )
 public class DistinctSocketDescriptions {
     public static final String MODID = "distinctsocketdescriptions";
