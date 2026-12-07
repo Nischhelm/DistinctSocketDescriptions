@@ -6,7 +6,7 @@ import distinctsocketdescriptions.effect.activator.DDDAttackedActivator;
 import distinctsocketdescriptions.effect.activator.DDDAttackingActivator;
 import distinctsocketdescriptions.effect.callback.DDDEventCallback;
 import net.minecraft.entity.EntityLivingBase;
-import socketed.Socketed;
+import socketed.SocketedCommon;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
@@ -61,11 +61,11 @@ public abstract class DDDEffect extends ActivatableGemEffect {
     @Override
     public boolean validate() {
         if(super.validate()) {
-            if(!(this.activator instanceof DDDActivator)) Socketed.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, activator must be " + DDDAttackingActivator.TYPE_NAME + " or " + DDDAttackedActivator.TYPE_NAME);
-            else if(this.damageTypeName == null || this.damageTypeName.isEmpty()) Socketed.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, damage type null or empty");
+            if(!(this.activator instanceof DDDActivator)) SocketedCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, activator must be " + DDDAttackingActivator.TYPE_NAME + " or " + DDDAttackedActivator.TYPE_NAME);
+            else if(this.damageTypeName == null || this.damageTypeName.isEmpty()) SocketedCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, damage type null or empty");
             else {
                 this.damageType = DDDRegistries.damageTypes.get(this.damageTypeName);
-                if(this.damageType == null) Socketed.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, damage type " + this.damageTypeName + " does not exist");
+                if(this.damageType == null) SocketedCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, damage type " + this.damageTypeName + " does not exist");
                 else {
                     this.warnUnaffectedTargets();
                     return true;
@@ -83,7 +83,7 @@ public abstract class DDDEffect extends ActivatableGemEffect {
         String expected = affectsSelf ? SelfTarget.TYPE_NAME : OtherTarget.TYPE_NAME;
         for(GenericTarget target : this.targets) {
             boolean valid = affectsSelf ? target instanceof SelfTarget : target instanceof OtherTarget;
-            if(!valid) Socketed.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, " + target.getTypeName() + " target never gets affected with the " + this.activator.getTypeName() + " activator, use " + expected);
+            if(!valid) SocketedCommon.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, " + target.getTypeName() + " target never gets affected with the " + this.activator.getTypeName() + " activator, use " + expected);
         }
     }
 }

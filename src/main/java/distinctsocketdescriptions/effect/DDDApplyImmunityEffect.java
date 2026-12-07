@@ -1,10 +1,9 @@
 package distinctsocketdescriptions.effect;
 
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
@@ -21,10 +20,9 @@ public class DDDApplyImmunityEffect extends DDDEffect {
         super(slotType, activator, targets, tooltipKey, damageTypeName);
     }
 
-    @SideOnly(Side.CLIENT)
     @Override
-    public String getTooltipString() {
-        return I18n.format("dsd.tooltip.effect.immunity", this.damageType.getDisplayName());
+    public ITextComponent getTooltipComponent() {
+        return new TextComponentTranslation("dsd.tooltip.effect.immunity", this.damageType.getDisplayName());
     }
 
     @Override

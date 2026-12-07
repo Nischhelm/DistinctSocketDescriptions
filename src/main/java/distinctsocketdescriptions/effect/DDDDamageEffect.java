@@ -4,13 +4,12 @@ import com.google.gson.annotations.SerializedName;
 import distinctsocketdescriptions.effect.activator.DDDActivator;
 import distinctsocketdescriptions.effect.activator.DDDAttackedActivator;
 import distinctsocketdescriptions.effect.callback.DDDDamageCallback;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-import socketed.Socketed;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
+import socketed.SocketedCommon;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
@@ -57,15 +56,14 @@ public class DDDDamageEffect extends DDDAmountEffect {
         return this.operation;
     }
 
-    @SideOnly(Side.CLIENT)
     @Override
-    public String getTooltipString() {
+    public ITextComponent getTooltipComponent() {
         String typeName = this.damageType.getDisplayName();
         switch (this.operation) {
-            case MULTIPLY_EXTRA: return I18n.format("dsd.tooltip.effect.damage.multiply_extra", this.amountRange.getTooltip(1), typeName);
-            case CONVERT: return I18n.format("dsd.tooltip.effect.damage.convert", formatRange(100), typeName);
-            case MULTIPLY_TYPE: return I18n.format("dsd.tooltip.effect.damage.multiply_type", formatRange(1), typeName);
-            default: return I18n.format("dsd.tooltip.effect.damage", this.amountRange.getTooltip(0), typeName);
+            case MULTIPLY_EXTRA: return new TextComponentTranslation("dsd.tooltip.effect.damage.multiply_extra", this.amountRange.getTooltip(1), typeName);
+            case CONVERT: return new TextComponentTranslation("dsd.tooltip.effect.damage.convert", formatRange(100), typeName);
+            case MULTIPLY_TYPE: return new TextComponentTranslation("dsd.tooltip.effect.damage.multiply_type", formatRange(1), typeName);
+            default: return new TextComponentTranslation("dsd.tooltip.effect.damage", this.amountRange.getTooltip(0), typeName);
         }
     }
 
@@ -99,10 +97,10 @@ public class DDDDamageEffect extends DDDAmountEffect {
         if (super.validate()) {
             if (this.operation == null) this.operation = Operation.ADD;
             if ((this.operation == Operation.CONVERT || this.operation == Operation.MULTIPLY_TYPE) && this.amountRange.getMin() < 0)
-                Socketed.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.operation + " doesn't allow negative amounts");
+                SocketedCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.operation + " doesn't allow negative amounts");
             else {
                 if (this.activator instanceof DDDAttackedActivator && ((DDDActivator) this.activator).isDirectlyActivated())
-                    Socketed.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, directly activated " + DDDAttackedActivator.TYPE_NAME + " damage effects never activate, since the damage is determined before the hit armor is known");
+                    SocketedCommon.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, directly activated " + DDDAttackedActivator.TYPE_NAME + " damage effects never activate, since the damage is determined before the hit armor is known");
                 return true;
             }
         }

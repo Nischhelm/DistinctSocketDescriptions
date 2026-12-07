@@ -2,7 +2,7 @@ package distinctsocketdescriptions.effect;
 
 import com.google.gson.annotations.SerializedName;
 import net.minecraft.nbt.NBTTagCompound;
-import socketed.Socketed;
+import socketed.SocketedCommon;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
@@ -32,7 +32,7 @@ public abstract class DDDAmountEffect extends DDDEffect {
     @Override
     public boolean validate() {
         if (super.validate()) {
-            if (this.amountRange == null) Socketed.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount range invalid");
+            if (this.amountRange == null) SocketedCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount range invalid");
             else return true;
         }
 

@@ -18,10 +18,10 @@ import net.minecraft.util.DamageSource;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import socketed.api.common.capabilities.effectscache.CapabilityEffectsCacheHandler;
-import socketed.api.common.capabilities.effectscache.ICapabilityEffectsCache;
-import socketed.api.common.capabilities.socketable.CapabilitySocketableHandler;
-import socketed.api.common.capabilities.socketable.ICapabilitySocketable;
+import socketed.api.common.effectscache.EffectsCacheHandler;
+import socketed.api.common.effectscache.IEffectsCache;
+import socketed.api.common.socketable.ISocketable;
+import socketed.api.common.socketable.SocketableHandler;
 import socketed.api.socket.gem.effect.GenericGemEffect;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
@@ -98,7 +98,7 @@ public class DDDEventHandler {
         EntityPlayer player = (EntityPlayer) attacker;
 
         //Handle cached effects
-        ICapabilityEffectsCache cachedEffects = player.getCapability(CapabilityEffectsCacheHandler.CAP_EFFECTS_CACHE, null);
+        IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
         if (cachedEffects != null)
             activate(cachedEffects.getEffectsForActivator(DDDAttackingActivator.class).stream(), effectFilter, callback, player, defender, false);
 
@@ -107,7 +107,7 @@ public class DDDEventHandler {
         ItemStack weaponStack = player.getHeldItemMainhand();
         if (weaponStack.isEmpty()) return;
 
-        ICapabilitySocketable sockets = weaponStack.getCapability(CapabilitySocketableHandler.CAP_SOCKETABLE, null);
+        ISocketable sockets = SocketableHandler.get(weaponStack);
         if (sockets != null)
             activate(SocketedUtil.filterForActivator(sockets.getAllActiveEffects(SocketedSlotTypes.HAND), DDDAttackingActivator.class), effectFilter, callback, player, defender, true);
     }
@@ -119,7 +119,7 @@ public class DDDEventHandler {
         EntityLivingBase other = attacker != null ? attacker : player;
 
         //Handle cached effects
-        ICapabilityEffectsCache cachedEffects = player.getCapability(CapabilityEffectsCacheHandler.CAP_EFFECTS_CACHE, null);
+        IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
         if (cachedEffects != null)
             activate(cachedEffects.getEffectsForActivator(DDDAttackedActivator.class).stream(), effectFilter, callback, player, other, false);
 
@@ -144,7 +144,7 @@ public class DDDEventHandler {
 
         for (ItemStack stack : directActivationStacks) {
             if (stack.isEmpty()) continue;
-            ICapabilitySocketable sockets = stack.getCapability(CapabilitySocketableHandler.CAP_SOCKETABLE, null);
+            ISocketable sockets = SocketableHandler.get(stack);
             if (sockets != null)
                 activate(SocketedUtil.filterForActivator(sockets.getAllActiveEffects(SocketedSlotTypes.BODY), DDDAttackedActivator.class), effectFilter, callback, player, other, true);
         }

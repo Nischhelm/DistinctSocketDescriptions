@@ -1,8 +1,7 @@
 package distinctsocketdescriptions.effect.activator;
 
-import net.minecraft.client.resources.I18n;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
 
 import javax.annotation.Nullable;
@@ -14,10 +13,9 @@ public class DDDAttackingActivator extends DDDActivator {
         super(condition, directlyActivated);
     }
 
-    @SideOnly(Side.CLIENT)
     @Override
-    public String getTooltipString() {
-        return I18n.format("socketed.tooltip.activator.attacking");
+    public ITextComponent getTooltipComponent() {
+        return new TextComponentTranslation("socketed.tooltip.activator.attacking");
     }
 
     @Override
