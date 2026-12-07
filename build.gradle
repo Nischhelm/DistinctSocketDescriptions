@@ -32,13 +32,12 @@ minecraft {
         }
 
         server {
+            workingDirectory project.file('runServer')
 
             jvmArg "-Dfml.coreMods.load=${mixin_loader_class}"
             jvmArg "-Dmixin.hotSwap=true"
             jvmArg "-Dmixin.checks.interfaces=true"
             jvmArg "-Dmixin.debug.export=true"
-
-            workingDirectory project.file('run')
 
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
             property 'forge.logging.console.level', 'debug'
@@ -109,6 +108,9 @@ processResources {
     }
 }
 
+// Dev runs load the mod from the jar, rewriting it while another dev instance runs from it breaks that instance
+def isDevRun = gradle.startParameter.taskNames.any { it.tokenize(':').last().startsWith('run') }
+
 jar {
     manifest {
         attributes([
@@ -118,16 +120,18 @@ jar {
                 'Implementation-Title'    : mod_name,
                 'Implementation-Vendor'   : mod_author,
                 'Implementation-Version'  : mod_version,
-                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
                 "FMLCorePlugin": "${mixin_loader_class}",
                 "FMLCorePluginContainsFMLMod": "true",
                 "ForceLoadAsMod": project.gradle.startParameter.taskNames[0] != "runClient" && project.gradle.startParameter.taskNames[0] != "runServer",
                 "TweakClass": "org.spongepowered.asm.launch.MixinTweaker"
         ])
+        //Would make the jar never up to date
+        if(!isDevRun) attributes('Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"))
     }
 }
 
 jar.finalizedBy('reobfJar')
+tasks.matching { it.name == 'reobfJar' }.configureEach { onlyIf { !isDevRun } }
 
 publishMods {
     file = jar.archiveFile
