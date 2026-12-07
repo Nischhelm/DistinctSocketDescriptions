@@ -1,6 +1,6 @@
 package distinctsocketdescriptions.config;
 
-import distinctsocketdescriptions.DistinctSocketDescriptions;
+import distinctsocketdescriptions.Tags;
 import distinctsocketdescriptions.compat.ModLoaded;
 import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
@@ -9,8 +9,8 @@ import net.minecraftforge.common.config.ConfigManager;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-//@Config(modid = DistinctSocketDescriptions.MODID)
-@MixinConfig(name = DistinctSocketDescriptions.MODID, classloadEarly = true)
+//@Config(modid = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class ConfigHandler {
 
     static {
@@ -21,12 +21,12 @@ public class ConfigHandler {
 
     public static void reset() {}
 
-//    @Mod.EventBusSubscriber(modid = DistinctSocketDescriptions.MODID)
+//    @Mod.EventBusSubscriber(modid = Tags.MODID)
     public static class EventHandler {
         @SubscribeEvent
         public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
-            if(event.getModID().equals(DistinctSocketDescriptions.MODID)) {
-                ConfigManager.sync(DistinctSocketDescriptions.MODID, Config.Type.INSTANCE);
+            if(event.getModID().equals(Tags.MODID)) {
+                ConfigManager.sync(Tags.MODID, Config.Type.INSTANCE);
                 ConfigHandler.reset();
             }
         }
